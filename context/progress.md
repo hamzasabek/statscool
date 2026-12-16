@@ -650,3 +650,11 @@ Newest entries at the bottom. Each step = one commit pushed to `main`. Steps 1-8
 - Not done, on purpose: splitting index.css per page (see next.md: CSS order risk with lazy pages, small gain).
 - Result: main CSS 152 → 150 KB (28 KB gzip); dist/ has no Fraunces file.
 - Tested: full `npm run check` (36 pages × 2 sizes × EN/FR, citations, search, licences: no problems).
+
+## 2026-11-16 — Step 116: README, shorter progress log, page check on GitHub (phase F) (Claude)
+- Entry written afterwards (2026-12-16) from the two commits of the step, ea42305 and b2c51a8: it had been forgotten.
+- `README.md`: Node version, commands, current list of third-party licences. `context/progress.md` split: Steps 1-80 moved to
+  `context/progress-archive.md`. `CLAUDE.md`: graphify-out/ is never committed. `AGENTS.md` and `context/next.md` updated.
+- New workflow `.github/workflows/check.yml` ("Check every page"): `npm run check` on every push and pull request, beside the deploy;
+  `tools/check.mjs` starts Chrome with `--no-sandbox` on CI only. IBM's install telemetry is off in both workflows.
+- Tested: both workflows green on GitHub for b2c51a8.

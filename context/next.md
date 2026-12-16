@@ -3,7 +3,15 @@
 ## In progress
 Work started but not finished, for whichever AI tool (Claude or Gemini) comes next. Say what is done,
 what is left and which files; remove the item once it is committed. (AGENTS.md, section 2.)
-- (nothing)
+- Step 117 (Claude, 2026-12-16): also deploy the site to the owner's Hostinger VPS, on a domain the owner is buying. GitHub Pages stays
+  online and stays the official address. Waiting for the owner: domain + DNS, VPS address, the host's legal details. Nothing is
+  installed on the VPS and no code has changed yet. Plan:
+  (1) VPS: Caddy (static files, automatic HTTPS, no access log), firewall, a `deploy` user whose SSH key can only write to
+  `/var/www/statscool` (`rrsync -wo`);
+  (2) `.github/workflows/deploy.yml`: one rsync step after the Pages deploy (secret `VPS_SSH_KEY`, variables `VPS_HOST` and
+  `VPS_KNOWN_HOSTS`); push it only once (1) works;
+  (3) in the same push, `PRIVACY_PAGE` (src/pages/text.js, EN and FR), Privacy.jsx and the privacy keywords: two hosts;
+  (4) AGENTS.md, context/project.md, the Step 117 entry.
 
 ## Open items
 - Repository plan (Step 110; report, plan and decisions in `private/repo-audit-2026-11-16.md`, local only): phases A-F done (Steps
